@@ -95,8 +95,11 @@ client.create_claim_attachment(
   claim_id:     "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
   bytes:        File.open("path/to/file.png", "rb").read,
   file_name:    "file_name.png",
+  file_type:   "image/png",
   description:  "A description")
 ```
+The file name is required
+The file type is optional
 
 ##### With a base 64 encoded string
 ```ruby
@@ -107,3 +110,5 @@ client.create_claim_attachment(
   file_type:   "image/png",
   description: "A description")
 ```
+
+The file name and file type is required
