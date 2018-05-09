@@ -57,4 +57,53 @@ client.list_claim_events(id: "bf1ada91-eecb-4f47-9bfa-1258bb1e0055")
 ```
 
 #### create_claim_attachment
-TBD
+
+##### With a file path
+```ruby
+client.create_claim_attachment(
+  claim_id:    "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
+  path:        "path/to/file.png",
+  description: "A description")
+```
+The file type is optional
+
+##### With a file object
+```ruby
+client.create_claim_attachment(
+  claim_id:    "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
+  file:        File.open("path/to/file.png", "rb"),
+  description: "A description")
+```
+
+The file type is optional
+
+##### With a string of bytes
+```ruby
+client.create_claim_attachment(
+  claim_id:    "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
+  bytes:        File.open("path/to/file.png", "rb").read,
+  file_name:    "file_name.png",
+  description:  "A description")
+```
+
+Note that the file name is required when passing a byte string.
+The file type is optional
+
+##### With a string of bytes
+```ruby
+client.create_claim_attachment(
+  claim_id:     "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
+  bytes:        File.open("path/to/file.png", "rb").read,
+  file_name:    "file_name.png",
+  description:  "A description")
+```
+
+##### With a base 64 encoded string
+```ruby
+client.create_claim_attachment(
+  claim_id:    "bf1ada91-eecb-4f47-9bfa-1258bb1e0055",
+  base64:      Base64.encode64(File.open("path/to/file.png", "rb").read),
+  file_name:   "file_name.png",
+  file_type:   "image/png",
+  description: "A description")
+```
