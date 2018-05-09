@@ -4,7 +4,7 @@ Welcome to the root-insurance-ruby wiki!
 
 A client is instantiated as follows:
 ```ruby
-client = Root::Insurance::Client.new(<app_id>, <app_secret>, <environment>)
+client = RootInsurance::Client.new(<app_id>, <app_secret>, <environment>)
 ```
 
 Valid options for environment are `:sandbox` and `:production`. The default is `:sandbox`.
